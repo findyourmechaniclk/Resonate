@@ -1,3 +1,8 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 1 optimization:
+# - [MEDIUM] Add concurrency group to "run_tests.yml"
+# Estimated savings: ~2 min/run
+#
 ## Github Actions CI workflow to deploy to run automated software tests
 name: RUN_SOFTWARE_TESTS
 
@@ -7,6 +12,10 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   pull-requests: write
   contents: read
